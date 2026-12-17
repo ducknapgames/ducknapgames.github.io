@@ -7,9 +7,9 @@ import re
 import struct
 
 ROOT = Path(__file__).resolve().parents[1]
-# The site to check or read: the repo root (current static build) by default,
-# or another folder such as web/build via the SITE_ROOT environment variable.
-SITE = Path(os.environ.get('SITE_ROOT', ROOT)).resolve()
+# The built site to check or read: web/build (run `npm run build` in web/ first),
+# or another folder via the SITE_ROOT environment variable.
+SITE = Path(os.environ.get('SITE_ROOT', ROOT / 'web' / 'build')).resolve()
 BASE = 'https://ducknap.games'
 source = {item['key']: item['en'] for item in json.loads((ROOT / 'i18n/source.json').read_text(encoding='utf-8'))}
 catalogs = {'en': source}

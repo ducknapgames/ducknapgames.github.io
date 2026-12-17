@@ -1,23 +1,24 @@
 # Website languages
 
-This folder holds the editable source for the studio website's 16 languages.
+This folder holds the translations for the studio website's 16 languages. The
+pages themselves are SvelteKit components in `web/src/lib/pages/` (see
+`web/README.md`); they reference these keys.
 
-- `templates/`: English HTML originals, before adding the generated language picker.
 - `source.json`: stable translation keys, English text and page/element context.
+  (The `context` entries name the original template files; the pages now live in
+  `web/src/lib/pages/` under matching names.)
 - `translations/`: full contextual translations, one JSON file for each non-English locale.
 
 Brand and game names remain unchanged. Translate interface text, descriptions, accessible labels, metadata, support and policy text. Preserve factual details, destinations and placeholders such as `{name}`. Inline fragments must read naturally together in the original markup order. Do not invent availability, privacy guarantees, statistics or reviews.
 
-To update a sentence, edit its English template and its existing source key, then update that key in every translation. Add a new key for new text; do not renumber existing keys. New English pages need a matching template and must be included in the source extraction and build page list. The extraction helper is for the initial catalog only and refuses to overwrite existing keys.
+To update a sentence, edit its English text in `source.json` and update that key in every translation. Add a new key for new text and use it in the page component as `t('sNNN')`; do not renumber existing keys. A new page needs a component, a route and an entry in `web/src/lib/site/pages.ts`.
 
-Generate and check:
+Build and check:
 
 ```powershell
-python scripts/build-locales.py
+cd web; npm run build; cd ..
 python scripts/check-site.py
 python scripts/check-locales.py
-node --check assets/studio.js
-node --check assets/languages.js
 ```
 
 Every translated page is static HTML. The language picker keeps the current page and fragment. Arabic pages use `dir=rtl`; artwork and the studio wordmark keep their original orientation. Language suggestions use browser language settings without redirecting visitors. Language selection does not add tracking, cookies or remote translation calls.

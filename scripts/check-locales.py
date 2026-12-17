@@ -6,11 +6,11 @@ from html import unescape
 from urllib.parse import urlsplit
 import json,re,importlib.util
 ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('builder',ROOT/'scripts'/'build-locales.py')
+spec=importlib.util.spec_from_file_location('site_i18n',ROOT/'scripts'/'site_i18n.py')
 build=importlib.util.module_from_spec(spec);spec.loader.exec_module(build)
-# The site to check or read: the repo root (current static build) by default,
-# or another folder such as web/build via the SITE_ROOT environment variable.
-SITE = Path(os.environ.get('SITE_ROOT', ROOT)).resolve()
+# The built site to check or read: web/build (run `npm run build` in web/ first),
+# or another folder via the SITE_ROOT environment variable.
+SITE = Path(os.environ.get('SITE_ROOT', ROOT / 'web' / 'build')).resolve()
 class Page(HTMLParser):
     def __init__(self,text):
         super().__init__();self.tags=[];self.main=False;self.skip=0;self.text=[];self.feed(text)

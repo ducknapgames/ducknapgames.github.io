@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Skip link, floating header, main navigation and the preferences panel
-	// (language + appearance), as build-locales.py assembled them.
+	// (language + appearance), as the former build-locales.py assembled them.
 	import { LANGUAGES, language } from '../i18n/languages.ts';
 	import { current } from '../i18n/current.ts';
 

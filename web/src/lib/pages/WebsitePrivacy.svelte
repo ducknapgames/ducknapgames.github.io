@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Ported from i18n/templates/privacy/website/index.html. Text uses catalog keys from i18n/source.json.
+	// Ported from the former i18n/templates/privacy/website/index.html. Text uses catalog keys from i18n/source.json.
 	import { current } from '../i18n/current.ts';
 
 	const { lang, route, t, href } = current();

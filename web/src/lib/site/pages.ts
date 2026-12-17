@@ -51,7 +51,7 @@ export const CATALOG_PATHS = PREFIXED.map((c) => `/${c}/games.json`);
 /** Everything SvelteKit prerenders. */
 export const ALL_PATHS = [...PAGE_PATHS, ...MARKDOWN_PATHS, ...CATALOG_PATHS, '/sitemap.xml'];
 
-/** Template order of build-locales.py (sorted template paths), used for the sitemap. */
+/** Template order of the former build-locales.py (sorted template paths), used for the sitemap. */
 export const SITEMAP_ORDER = [...ROUTES].sort((a, b) => {
 	const file = (r: string) => (r === '/' ? 'index.html' : r.slice(1) + 'index.html');
 	return file(a) < file(b) ? -1 : 1;

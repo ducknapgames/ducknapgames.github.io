@@ -22,6 +22,3 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
-
-# Copied from the repo root by scripts/sync-static.mjs
-/static

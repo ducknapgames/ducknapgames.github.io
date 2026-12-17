@@ -6,19 +6,24 @@ locale/URL or hreflang alternates differ. Then compares whole documents:
 <head> as a set of tags (JSON-LD compared as data), <body> as the sequence of
 elements, attributes and text. Whitespace, comments and attribute order are
 ignored; everything a browser or crawler would see must match.
+
+Finally checks every other file the production image serves (see Dockerfile):
+the same set of files must exist, text files must match exactly (line endings
+aside), JSON must hold the same data and the sitemap the same URLs and
+alternates. Binary assets must be byte-identical.
 """
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-import html, json, re, sys
+import html, json, re, subprocess, sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 NEW = ROOT / 'web' / 'build'
 BASE = 'https://ducknap.games'
 NS = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-# English-only pages that are not part of the translated site yet.
-NOT_PORTED = ('/games/cyber-drive-2049/',)
+# English-only pages copied as static files; compared byte for byte below.
+STATIC_PAGES = ('/games/cyber-drive-2049/',)
 FIELDS = {
     'lang': r'<html lang="([^"]+)"',
     'dir': r'<html[^>]*dir="([^"]+)"',
@@ -130,12 +135,54 @@ def page_file(base, route):
     return base / route.lstrip('/') / 'index.html'
 
 
+# Top-level entries the production Dockerfile copies into the web root.
+SERVED = ['index.html', 'index.md', 'privacy.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'games.json',
+          'app-ads.txt', 'assets/', 'games/', 'privacy/', 'support/', 'ja/', 'ko/', 'de/', 'zh-Hant/', 'fr/',
+          'es/', 'pt-BR/', 'it/', 'ar/', 'th/', 'tr/', 'id/', 'pl/', 'nl/', 'vi/']
+
+
+def served_files():
+    tracked = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\n')
+    return {f for f in tracked if f and any(f == s or (s.endswith('/') and f.startswith(s)) for s in SERVED)}
+
+
+def sitemap_entries(path):
+    xh = '{http://www.w3.org/1999/xhtml}link'
+    return {u.find('s:loc', NS).text: tuple(sorted((l.get('hreflang'), l.get('href')) for l in u.iter(xh)))
+            for u in ET.parse(path).getroot()}
+
+
+def compare_files():
+    old = served_files()
+    new = {p.relative_to(NEW).as_posix() for p in NEW.rglob('*') if p.is_file() and not p.relative_to(NEW).as_posix().startswith('_app/')}
+    problems = [f'missing file {f}' for f in sorted(old - new)] + [f'extra file {f}' for f in sorted(new - old)]
+    for f in sorted(old & new):
+        a, b = ROOT / f, NEW / f
+        if f.endswith('.html') and not ('/' + f).startswith(STATIC_PAGES):
+            continue  # translated pages are compared element by element above
+        if f == 'sitemap.xml':
+            if sitemap_entries(a) != sitemap_entries(b):
+                problems.append('sitemap.xml: URLs or alternates differ')
+        elif f.endswith('.json'):
+            if json.loads(a.read_text(encoding='utf-8')) != json.loads(b.read_text(encoding='utf-8')):
+                problems.append(f'{f}: data differs')
+        elif f.endswith(('.md', '.txt')):
+            ta, tb = (x.read_text(encoding='utf-8').replace('\r\n', '\n') for x in (a, b))
+            if ta != tb:
+                line = next(i for i, (x, y) in enumerate(zip(ta.split('\n') + [''], tb.split('\n') + [''])) if x != y)
+                problems.append(f'{f} line {line + 1}:\n    old {ta.split(chr(10))[line][:150]!r}\n    new {(tb.split(chr(10)) + [""])[line][:150]!r}')
+        elif a.read_bytes() != b.read_bytes():
+            problems.append(f'{f}: bytes differ')
+    return problems, len(old)
+
+
 def main():
     if not NEW.exists():
         sys.exit('web/build is missing: run npm run build in web/ first')
     locs = [u.find('s:loc', NS).text for u in ET.parse(ROOT / 'sitemap.xml').getroot()]
-    want = {l[len(BASE):] for l in locs if not l[len(BASE):].startswith(NOT_PORTED)}
+    want = {l[len(BASE):] for l in locs if not l[len(BASE):].startswith(STATIC_PAGES)}
     built = {'/' + p.relative_to(NEW).as_posix().removesuffix('index.html') for p in NEW.rglob('index.html')}
+    built = {r for r in built if not r.startswith(STATIC_PAGES)}
     problems = [f'missing route {r}' for r in sorted(want - built)]
     problems += [f'extra route {r}' for r in sorted(built - want)]
     for route in sorted(want & built):
@@ -147,10 +194,12 @@ def main():
         if alternates(old) != alternates(new):
             problems.append(f'{route} hreflang alternates differ')
         problems += compare_documents(route, old, new)
+    file_problems, files = compare_files()
+    problems += file_problems
     if problems:
         print('\n'.join(problems[:50]))
         sys.exit(f'FAIL: {len(problems)} differences')
-    print(f'PASS: {len(want)} routes; head tags, JSON-LD and the full body (elements, attributes, text) match the current site.')
+    print(f'PASS: {len(want)} routes match element by element, and all {files} served files match the current site.')
 
 
 if __name__ == '__main__':

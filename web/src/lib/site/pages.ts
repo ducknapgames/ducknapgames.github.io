@@ -30,8 +30,32 @@ export const ROUTES = Object.keys(PAGES);
 /** Game slugs that have a translated landing page. */
 export const GAME_SLUGS = ['whose-stuff', 'fox-on-ice', 'farm-pals-forever'];
 
-/** Every prerendered path: 10 routes x 16 languages. */
-export const ALL_PATHS = ROUTES.flatMap((r) => [r, ...PREFIXED.map((c) => localized(r, c))]);
+/** English-only pages served as static files, listed in the sitemap without alternates. */
+export const ENGLISH_ONLY = ['/games/cyber-drive-2049/privacy/'];
+
+/** Every prerendered page: 10 routes x 16 languages. */
+export const PAGE_PATHS = ROUTES.flatMap((r) => [r, ...PREFIXED.map((c) => localized(r, c))]);
+
+/**
+ * Plain-text copies generated from the rendered pages. English copies are
+ * hand-written (static/), except the website privacy policy, as before.
+ */
+export const MARKDOWN_PATHS = [
+	'/privacy/website/index.md',
+	...PREFIXED.flatMap((c) => ROUTES.map((r) => localized(r, c) + 'index.md'))
+];
+
+/** Translated game catalogs; the English /games.json is hand-written. */
+export const CATALOG_PATHS = PREFIXED.map((c) => `/${c}/games.json`);
+
+/** Everything SvelteKit prerenders. */
+export const ALL_PATHS = [...PAGE_PATHS, ...MARKDOWN_PATHS, ...CATALOG_PATHS, '/sitemap.xml'];
+
+/** Template order of build-locales.py (sorted template paths), used for the sitemap. */
+export const SITEMAP_ORDER = [...ROUTES].sort((a, b) => {
+	const file = (r: string) => (r === '/' ? 'index.html' : r.slice(1) + 'index.html');
+	return file(a) < file(b) ? -1 : 1;
+});
 
 export const absolute = (route: string, code: string) => BASE + localized(route, code);
 

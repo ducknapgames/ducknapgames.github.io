@@ -1,4 +1,4 @@
-// Port of schema_translate() from build-locales.py: localizes JSON-LD names,
+// Port of schema_translate() from the former build-locales.py: localizes JSON-LD names,
 // descriptions and page URLs while keeping studio/website entity IDs stable.
 import { BASE, CODES, localized } from '../i18n/languages.ts';
 import { translateIfKnown } from '../i18n/catalog.ts';

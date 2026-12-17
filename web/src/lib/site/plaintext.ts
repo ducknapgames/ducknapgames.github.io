@@ -1,4 +1,4 @@
-// Port of PlainText and the games.json fact extraction from build-locales.py:
+// Port of PlainText and the games.json fact extraction from the former build-locales.py:
 // turns a rendered page's <main> into the plain-text copy served as index.md.
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };

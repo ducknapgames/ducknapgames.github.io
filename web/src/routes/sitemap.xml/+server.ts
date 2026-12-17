@@ -1,5 +1,5 @@
 // Sitemap with reciprocal hreflang alternates for every translated page, in the
-// same order and layout as build-locales.py wrote it.
+// same order and layout as the former build-locales.py wrote it.
 import { BASE, CODES, DEFAULT_LANG, localized } from '#lib/i18n/languages.ts';
 import { ENGLISH_ONLY, SITEMAP_ORDER } from '#lib/site/pages.ts';
 

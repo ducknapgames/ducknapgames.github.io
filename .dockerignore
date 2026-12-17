@@ -4,5 +4,7 @@
 .agents
 SEO.md
 scripts
-i18n
 **/__pycache__
+web/node_modules
+web/build
+web/.svelte-kit

@@ -1,12 +1,12 @@
 // Translated game catalog: the English /games.json with localized names,
 // descriptions and URLs, and features taken from each translated game page,
-// as build-locales.py made it.
+// as the former build-locales.py made it.
 import { error } from '@sveltejs/kit';
 import { BASE, localized } from '#lib/i18n/languages.ts';
 import { translator } from '#lib/i18n/catalog.ts';
 import { translateSchema, type Json } from '#lib/site/schema.ts';
 import { gameFacts } from '#lib/site/plaintext.ts';
-import catalog from '../../../../../games.json';
+import catalog from '../../../../static/games.json';
 
 export const prerender = true;
 export const trailingSlash = 'never';
@@ -15,7 +15,7 @@ type Game = { id: string; status?: string; features?: string[]; [key: string]: u
 
 export async function GET({ params, fetch }) {
 	const code = params.lang;
-	if (!code) error(404); // the English catalog is the hand-written static file
+	if (!code) error(404); // the English catalog is the hand-written static/games.json
 	const t = translator(code);
 	const out = translateSchema(catalog as Json, code) as { games: Game[]; [key: string]: unknown };
 	out.language = code;

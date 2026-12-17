@@ -1,5 +1,5 @@
 // Reads the existing catalogs in ../i18n so translations stay in one place.
-// The same rules as scripts/build-locales.py are enforced here: a missing,
+// The same rules as the former Python build (build-locales.py) are enforced here: a missing,
 // empty or placeholder-dropping translation fails the build.
 import { CODES, DEFAULT_LANG } from './languages.ts';
 
@@ -19,7 +19,7 @@ const files = import.meta.glob<Record<string, string>>('../../../../i18n/transla
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 const english: Record<string, string> = {};
-/** English text -> key, mirroring KEYS in build-locales.py. */
+/** English text -> key, mirroring KEYS in the former build-locales.py. */
 const keyByText = new Map<string, string>();
 for (const entry of source as SourceEntry[]) {
 	english[entry.key] = entry.en;

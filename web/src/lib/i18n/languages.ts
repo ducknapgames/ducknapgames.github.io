@@ -1,4 +1,4 @@
-// The same 16 languages, order and flags as scripts/build-locales.py.
+// The same 16 languages, order and flags as the former Python build (build-locales.py).
 export const BASE = 'https://ducknap.games';
 
 export interface Language {

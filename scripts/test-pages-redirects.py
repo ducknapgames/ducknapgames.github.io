@@ -13,8 +13,8 @@ class PagesRedirects(unittest.TestCase):
     def test_published_routes_redirect_and_preserve_home_verification(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "pages"
-            before = (builder.ROOT / "index.html").read_bytes()
-            routes = builder.build(builder.ROOT, output)
+            before = (builder.SITE / "index.html").read_bytes()
+            routes = builder.build(builder.SITE, output)
             self.assertGreaterEqual(len(routes), 160)
             for path, target in routes.items():
                 with self.subTest(route=path):
@@ -24,8 +24,8 @@ class PagesRedirects(unittest.TestCase):
                     self.assertIn("location.search + location.hash", text)
                     self.assertNotIn('class="studio-home"', text)
             self.assertIn("google-site-verification", (output / "index.html").read_text(encoding="utf-8"))
-            self.assertEqual((output / "app-ads.txt").read_bytes(), (builder.ROOT / "app-ads.txt").read_bytes())
-            self.assertEqual((builder.ROOT / "index.html").read_bytes(), before)
+            self.assertEqual((output / "app-ads.txt").read_bytes(), (builder.SITE / "app-ads.txt").read_bytes())
+            self.assertEqual((builder.SITE / "index.html").read_bytes(), before)
             self.assertIn("Allow: /", (output / "robots.txt").read_text(encoding="utf-8"))
 
     def test_refuses_to_replace_existing_output(self):
@@ -34,7 +34,7 @@ class PagesRedirects(unittest.TestCase):
             sentinel = output / "keep.txt"
             sentinel.write_text("keep", encoding="utf-8")
             with self.assertRaises(ValueError):
-                builder.build(builder.ROOT, output)
+                builder.build(builder.SITE, output)
             self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
 
 

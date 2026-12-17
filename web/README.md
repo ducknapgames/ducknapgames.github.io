@@ -30,8 +30,26 @@ existing static files from the repo root; nothing here is deployed.
   are copied into `static/` before `dev` and `build` by `scripts/sync-static.mjs`.
   They move into `static/` for good at the switch-over.
 
-Status: steps 1-4 are done. `compare-svelte-build.py` confirms all 160 pages match
-the current site element by element and all 395 served files match.
+The repo's check and build scripts read the repo root by default. Point them at
+this build with `SITE_ROOT` (or `--site` for the Pages redirect build):
+
+```powershell
+$env:SITE_ROOT = "web/build"
+python ../scripts/check-site.py
+python ../scripts/check-locales.py
+python ../scripts/check-search-appearance.py
+python ../scripts/build-statistics-shell.py
+python ../scripts/build-pages-redirects.py --site web/build --output <new-folder>
+```
+
+Svelte trims spaces at the start and end of an element's text, so write
+meaningful edge spaces as an expression: `<span>{' / '}</span>`.
+`compare-svelte-build.py` checks text spacing and would report a lost space.
+
+Status: steps 1-5 are done. `compare-svelte-build.py` confirms all 160 pages match
+the current site element by element (including text spacing) and all 395 served
+files match. Full-page screenshots of 160 page/language/theme/viewport
+combinations were pixel-identical to the current site.
 
 ```powershell
 npm install

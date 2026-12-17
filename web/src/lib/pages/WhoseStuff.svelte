@@ -5,7 +5,7 @@
 	const { lang, route, t, href } = current();
 </script>
 
-<main id="main" class="wrap game-page-main"><nav class="breadcrumbs" aria-label={t('s113')}><a href={href('/')}>Duck Nap Games</a><span aria-hidden="true"> / </span><span aria-current="page">Whose Stuff? Character Quiz</span></nav><article class="featured-game" aria-labelledby="whose-title">
+<main id="main" class="wrap game-page-main"><nav class="breadcrumbs" aria-label={t('s113')}><a href={href('/')}>Duck Nap Games</a><span aria-hidden="true">{' / '}</span><span aria-current="page">Whose Stuff? Character Quiz</span></nav><article class="featured-game" aria-labelledby="whose-title">
           <div class="game-content">
             <div class="game-heading">
               <img

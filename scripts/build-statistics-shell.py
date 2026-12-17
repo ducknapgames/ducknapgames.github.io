@@ -1,9 +1,13 @@
 """Reuse the actual localized website shell; do not maintain a second header."""
 from pathlib import Path
+import os
 import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+# The site to check or read: the repo root (current static build) by default,
+# or another folder such as web/build via the SITE_ROOT environment variable.
+SITE = Path(os.environ.get('SITE_ROOT', ROOT)).resolve()
 BASE = '/website-statistics/'
 CODES = ('en','ja','ko','de','zh-Hant','fr','es','pt-BR','it','ar','th','tr','id','pl','nl','vi')
 
@@ -13,7 +17,10 @@ def build():
     target.mkdir(exist_ok=True)
     for code in CODES:
         prefix = '' if code == 'en' else code+'/'
-        source = (ROOT/prefix/'privacy/website/index.html').read_text(encoding='utf-8')
+        source = (SITE/prefix/'privacy/website/index.html').read_text(encoding='utf-8')
+        # Drop comments (such as Svelte's rendering markers) from the copied parts;
+        # the template's own <!--STATISTICS_*--> placeholders are added below.
+        source = re.sub(r'<!--.*?-->', '', source, flags=re.S)
         header = re.search(r'<header class="header wrap">.*?</header>',source,re.S)[0]
         footer = re.search(r'<footer class="footer">.*?</footer>',source,re.S)[0]
         dialog = re.search(r'<dialog class="language-dialog".*?</dialog>',source,re.S)[0]

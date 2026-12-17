@@ -4,7 +4,7 @@
 import { error } from '@sveltejs/kit';
 import { BASE, localized } from '#lib/i18n/languages.ts';
 import { translator } from '#lib/i18n/catalog.ts';
-import { translateSchema } from '#lib/site/schema.ts';
+import { translateSchema, type Json } from '#lib/site/schema.ts';
 import { gameFacts } from '#lib/site/plaintext.ts';
 import catalog from '../../../../../games.json';
 
@@ -17,7 +17,7 @@ export async function GET({ params, fetch }) {
 	const code = params.lang;
 	if (!code) error(404); // the English catalog is the hand-written static file
 	const t = translator(code);
-	const out = translateSchema(catalog, code) as { games: Game[]; [key: string]: unknown };
+	const out = translateSchema(catalog as Json, code) as { games: Game[]; [key: string]: unknown };
 	out.language = code;
 	out.website = `${BASE}/${code}/`;
 	for (const game of out.games) {

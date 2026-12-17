@@ -4,7 +4,7 @@ import { BASE, CODES, localized } from '../i18n/languages.ts';
 import { translateIfKnown } from '../i18n/catalog.ts';
 import { ROUTES } from './pages.ts';
 
-type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
+export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
 const TEXT_FIELDS = new Set(['name', 'description', 'genre', 'gamePlatform']);
 

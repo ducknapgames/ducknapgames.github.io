@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Placeholder from "#lib/site/Placeholder.svelte";
+	import Page from "#lib/pages/Privacy.svelte";
 </script>
 
-<Placeholder />
+<Page />

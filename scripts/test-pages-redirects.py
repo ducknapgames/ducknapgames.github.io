@@ -10,6 +10,12 @@ SPEC.loader.exec_module(builder)
 
 
 class PagesRedirects(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Fail clearly when SITE_ROOT (or the default web/build) is not a built site.
+        if not (builder.SITE / "sitemap.xml").is_file():
+            raise AssertionError(f"No built site at {builder.SITE}: run npm run build in web/ or fix SITE_ROOT")
+
     def test_published_routes_redirect_and_preserve_home_verification(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "pages"

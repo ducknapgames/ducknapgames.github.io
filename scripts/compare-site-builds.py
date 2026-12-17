@@ -11,10 +11,12 @@ locale/URL or hreflang alternates differ. Then compares whole documents:
 elements, attributes and text. Whitespace, comments and attribute order are
 ignored; everything a browser or crawler would see must match.
 
-Finally checks every other file the production image serves (see Dockerfile):
-the same set of files must exist, text files must match exactly (line endings
-aside), JSON must hold the same data and the sitemap the same URLs and
-alternates. Binary assets must be byte-identical.
+Finally checks every file the production image would serve: all of a built
+folder except SvelteKit's unpublished _app/ (or, for a checkout of the old repo
+layout, what its Dockerfile copied). The same set of files must exist, and
+every file not compared as a page above must match: text exactly (line endings
+aside), JSON as data, the sitemap's URLs and alternates, and everything else,
+including static HTML such as privacy.html, byte for byte.
 """
 from collections import Counter
 from html.parser import HTMLParser
@@ -167,15 +169,23 @@ def page_file(base, route):
     return base / route.lstrip('/') / 'index.html'
 
 
-# Top-level entries the production Dockerfile copies into the web root.
-SERVED = ['index.html', 'index.md', 'privacy.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'games.json',
-          'app-ads.txt', 'assets/', 'games/', 'privacy/', 'support/', 'ja/', 'ko/', 'de/', 'zh-Hant/', 'fr/',
-          'es/', 'pt-BR/', 'it/', 'ar/', 'th/', 'tr/', 'id/', 'pl/', 'nl/', 'vi/']
+# What the pre-SvelteKit Dockerfile copied into the web root. Used only when a
+# folder is a checkout of that old repo layout (e.g. `git archive` of an old
+# main), where the web root was mixed with scripts and other repo files.
+LEGACY_SERVED = ['index.html', 'index.md', 'privacy.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'games.json',
+                 'app-ads.txt', 'assets/', 'games/', 'privacy/', 'support/', 'ja/', 'ko/', 'de/', 'zh-Hant/', 'fr/',
+                 'es/', 'pt-BR/', 'it/', 'ar/', 'th/', 'tr/', 'id/', 'pl/', 'nl/', 'vi/']
+# Built but deliberately not published: the Dockerfile deletes SvelteKit's unused client folder.
+NOT_PUBLISHED = ('_app/',)
 
 
 def served_files(base):
     files = {p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_file()}
-    return {f for f in files if any(f == s or (s.endswith('/') and f.startswith(s)) for s in SERVED)}
+    if (base / 'Dockerfile').is_file() and (base / 'scripts').is_dir():
+        return {f for f in files if any(f == s or (s.endswith('/') and f.startswith(s)) for s in LEGACY_SERVED)}
+    # A built site (web/build or an image's web root): the Dockerfile publishes
+    # all of it, so every file counts.
+    return {f for f in files if not f.startswith(NOT_PUBLISHED)}
 
 
 def sitemap_entries(path):
@@ -184,13 +194,14 @@ def sitemap_entries(path):
             for u in ET.parse(path).getroot()}
 
 
-def compare_files():
+def compare_files(compared_pages):
     old, new = served_files(OLD), served_files(NEW)
     problems = [f'missing file {f}' for f in sorted(old - new)] + [f'extra file {f}' for f in sorted(new - old)]
     for f in sorted(old & new):
         a, b = OLD / f, NEW / f
-        if f.endswith('.html') and not ('/' + f).startswith(STATIC_PAGES):
-            continue  # translated pages are compared element by element above
+        if f in compared_pages:
+            continue  # sitemap pages were compared element by element above
+        # Everything else, including static HTML such as privacy.html, below.
         if f == 'sitemap.xml':
             if sitemap_entries(a) != sitemap_entries(b):
                 problems.append('sitemap.xml: URLs or alternates differ')
@@ -232,7 +243,8 @@ def main():
         if alternates(old) != alternates(new):
             problems.append(f'{route} hreflang alternates differ')
         problems += compare_documents(route, old, new)
-    file_problems, files = compare_files()
+    compared_pages = {page_file(Path(), route).as_posix() for route in want & built}
+    file_problems, files = compare_files(compared_pages)
     problems += file_problems
     if problems:
         print('\n'.join(problems[:50]))

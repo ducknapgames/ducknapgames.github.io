@@ -5,6 +5,7 @@ GitHub Pages cannot set application HTTP status headers: HTML routes use an
 immediate meta refresh plus a query/fragment-preserving JavaScript redirect.
 """
 import argparse
+import os
 from html import escape
 import json
 from pathlib import Path, PurePosixPath
@@ -14,8 +15,9 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-# The SvelteKit build (run `npm run build` in web/ first).
-SITE = ROOT / "web" / "build"
+# The built site to read: web/build (run `npm run build` in web/ first), or
+# another folder via SITE_ROOT, as for the other checks. --site overrides both.
+SITE = Path(os.environ.get("SITE_ROOT", ROOT / "web" / "build")).resolve()
 ORIGIN = "https://ducknap.games"
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
@@ -88,7 +90,7 @@ def build(source, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--site", type=Path, default=SITE, help="built site to read (default: web/build)")
+    parser.add_argument("--site", type=Path, default=SITE, help="built site to read (default: SITE_ROOT or web/build)")
     args = parser.parse_args()
     routes = build(args.site.resolve(), args.output.resolve())
     print(f"Built {len(routes)} HTML redirects, a 404 fallback and ad/crawler support files.")

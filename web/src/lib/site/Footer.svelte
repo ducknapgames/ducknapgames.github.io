@@ -2,11 +2,9 @@
 	// Site footer with the no-JavaScript language list at its end.
 	import { LANGUAGES, localized } from '../i18n/languages.ts';
 	import { current } from '../i18n/current.ts';
-	import { PAGES } from './pages.ts';
 
-	const { lang, route, t, href } = current();
-	// Game pages historically point "Back to top" at the homepage anchor.
-	const backTop = PAGES[route].head === 'game' ? href('/#main') : '#main';
+	const { route, t, href } = current();
+	const backTop = '#main';
 </script>
 
 <footer class="footer">

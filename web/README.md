@@ -32,7 +32,14 @@ npm run build    # static site in build/
 - Shared chrome: `Header.svelte` (navigation and preferences panel),
   `Footer.svelte` (with the no-JS language list) and `LanguageDialog.svelte`
   (picker plus the runtime strings `static/assets/studio.js` reads).
-- Page bodies live in `src/lib/pages/*.svelte`.
+- Page bodies live in `src/lib/pages/*.svelte`. The homepage (featured game +
+  filterable grid) and the shared game page (`GamePage.svelte`) read the games
+  from `src/lib/site/games.ts`: add a game there (plus its route slug in
+  `pages.ts`, its JSON-LD file and its `static/games.json` entry). Their styles
+  are in `static/assets/portal.css`; `static/assets/portal.js` runs the filter
+  chips (without JavaScript every game stays listed).
+- Dark is the default theme (`data-theme="dark"` on `<html>`, `theme.js`); the
+  switch still offers the light theme. Portal styles use the theme variables.
 - Generated files are prerendered endpoints: `sitemap.xml`, the 15 translated
   `/<code>/games.json` catalogs and 151 `index.md` plain-text copies (made from
   the rendered pages by `src/lib/site/plaintext.ts`).

@@ -2686,5 +2686,104 @@
     "context": [
       "Website privacy cross-reference / privacy index"
     ]
+  },
+  {
+    "key": "s352",
+    "en": "Featured",
+    "context": [
+      "web/src/lib/pages/Home.svelte / featured game tag"
+    ]
+  },
+  {
+    "key": "s353",
+    "en": "Details",
+    "context": [
+      "web/src/lib/pages/Home.svelte / button to the game page"
+    ]
+  },
+  {
+    "key": "s354",
+    "en": "All games",
+    "context": [
+      "web/src/lib/pages/Home.svelte / heading of the game grid"
+    ]
+  },
+  {
+    "key": "s355",
+    "en": "All",
+    "context": [
+      "web/src/lib/pages/Home.svelte / filter chip: every game"
+    ]
+  },
+  {
+    "key": "s356",
+    "en": "Puzzle",
+    "context": [
+      "web/src/lib/pages/Home.svelte / filter chip: game category"
+    ]
+  },
+  {
+    "key": "s357",
+    "en": "Quiz",
+    "context": [
+      "web/src/lib/pages/Home.svelte / filter chip: game category"
+    ]
+  },
+  {
+    "key": "s358",
+    "en": "Cozy",
+    "context": [
+      "web/src/lib/pages/Home.svelte / filter chip: game category (cozy, relaxing games)"
+    ]
+  },
+  {
+    "key": "s359",
+    "en": "In your browser",
+    "context": [
+      "web/src/lib/pages/Home.svelte / filter chip: games playable in a web browser"
+    ]
+  },
+  {
+    "key": "s360",
+    "en": "On Android",
+    "context": [
+      "web/src/lib/pages/Home.svelte / filter chip: games on Android"
+    ]
+  },
+  {
+    "key": "s361",
+    "en": "Play in your browser",
+    "context": [
+      "web/src/lib/pages/Home.svelte / status tag on a game card",
+      "web/src/lib/pages/GamePage.svelte / status tag"
+    ]
+  },
+  {
+    "key": "s362",
+    "en": "Filter games",
+    "context": [
+      "web/src/lib/pages/Home.svelte / accessible label of the filter chip group"
+    ]
+  },
+  {
+    "key": "s363",
+    "en": "No games in this category yet.",
+    "context": [
+      "web/src/lib/pages/Home.svelte / empty filter result"
+    ]
+  },
+  {
+    "key": "s364",
+    "en": "Genre",
+    "context": [
+      "web/src/lib/pages/GamePage.svelte / fact label"
+    ]
+  },
+  {
+    "key": "s365",
+    "en": "Plays on",
+    "context": [
+      "web/src/lib/pages/GamePage.svelte / fact label: platform the game runs on"
+    ]
   }
 ]

@@ -1,0 +1,145 @@
+// The games shown in the portal: homepage grid, featured slot and the shared
+// game page. Text values are i18n catalog keys (see i18n/source.json).
+
+export type Availability = 'browser' | 'android' | 'soon';
+export type Category = 'puzzle' | 'quiz' | 'cozy';
+
+export interface Fact {
+	/** Shown as-is (a number or a translated word). */
+	value: string;
+	/** Translate `value` too (for words such as "Daily"). */
+	valueIsKey?: boolean;
+	label: string;
+}
+
+export interface Game {
+	slug: string;
+	name: string;
+	category: Category;
+	availability: Availability;
+	/** Square app icon. */
+	icon: string;
+	/** Large artwork for the featured slot and the game page. */
+	art: string;
+	artAlt: string;
+	artWidth: number;
+	artHeight: number;
+	/** Panel colour behind the artwork (both themes). */
+	tint: string;
+	genre: string; // e.g. s107 "Sliding puzzle"
+	platform?: string; // e.g. s108 "Web browser"
+	pitch: string;
+	description: string;
+	facts: Fact[];
+	cta: { href: string; label: string; external: boolean };
+	/** Extra links under the call to action (privacy, deletion, support, community). */
+	links: { href: string; label: string; external?: boolean }[];
+	/** "About" block on the game page: heading, description, availability. */
+	about: { heading: string; text: string; availability: string; extra?: string };
+}
+
+export const GAMES: Game[] = [
+	{
+		slug: 'fox-on-ice',
+		name: 'Fox on Ice',
+		category: 'puzzle',
+		availability: 'browser',
+		icon: '/assets/studio/fox-on-ice-icon.png',
+		art: '/assets/studio/fox-on-ice.webp',
+		artAlt: 's066',
+		artWidth: 640,
+		artHeight: 640,
+		tint: '#1e4b5e',
+		genre: 's107',
+		platform: 's108',
+		pitch: 's056',
+		description: 's057',
+		facts: [
+			{ value: '50', label: 's059' },
+			{ value: '10', label: 's060' },
+			{ value: 's061', valueIsKey: true, label: 's062' }
+		],
+		cta: { href: 'https://fox-on-ice.ducknap.games/', label: 's063', external: true },
+		links: [
+			{ href: '/support/#fox-on-ice', label: 's048' },
+			{ href: 'https://discord.gg/hSvPDagmDz', label: 's064', external: true },
+			{ href: '/support/#community', label: 's065' }
+		],
+		about: { heading: 's122', text: 's106', availability: 's123' }
+	},
+	{
+		slug: 'whose-stuff',
+		name: 'Whose Stuff? Character Quiz',
+		category: 'quiz',
+		availability: 'android',
+		icon: '/assets/studio/whose-stuff-icon.webp',
+		art: '/assets/studio/gameplay.webp',
+		artAlt: 's050',
+		artWidth: 540,
+		artHeight: 959,
+		tint: '#3a2d55',
+		genre: 's104',
+		platform: 's105',
+		pitch: 's038',
+		description: 's039',
+		facts: [
+			{ value: '100', label: 's040' },
+			{ value: '16', label: 's041' },
+			{ value: 's042', valueIsKey: true, label: 's043' }
+		],
+		cta: { href: 'https://play.google.com/store/apps/details?id=com.ducknapgames.whosestuff', label: 's044', external: true },
+		links: [
+			{ href: '/games/whose-stuff/privacy/', label: 's046' },
+			{ href: '/games/whose-stuff/delete-data/', label: 's047' },
+			{ href: '/support/#whose-stuff', label: 's048' }
+		],
+		about: { heading: 's115', text: 's103', availability: 's117', extra: 's118' }
+	},
+	{
+		slug: 'farm-pals-forever',
+		name: 'Farm Pals Forever',
+		category: 'cozy',
+		availability: 'soon',
+		icon: '/assets/studio/farm-pals-icon.webp',
+		art: '/assets/studio/farm-pals-icon.webp',
+		artAlt: 's077',
+		artWidth: 512,
+		artHeight: 512,
+		tint: '#2f4a32',
+		genre: 's110',
+		pitch: 's071',
+		description: 's072',
+		facts: [
+			{ value: '100', label: 's074' },
+			{ value: '20', label: 's075' }
+		],
+		cta: { href: 'mailto:ducknapgames@gmail.com?subject=Farm%20Pals%20Forever', label: 's076', external: false },
+		links: [
+			{ href: '/games/farm-pals-forever/privacy/', label: 's046' },
+			{ href: '/support/#farm-pals-forever', label: 's048' }
+		],
+		about: { heading: 's125', text: 's109', availability: 's126' }
+	}
+];
+
+/** The game in the homepage's featured slot. */
+export const FEATURED = 'fox-on-ice';
+
+export const gameBySlug = (slug: string) => GAMES.find((g) => g.slug === slug);
+
+/** Status tag on cards and the featured slot. */
+export const AVAILABILITY_LABEL: Record<Availability, string> = {
+	browser: 's361', // Play in your browser
+	android: 'Google Play', // brand name, not translated
+	soon: 's070' // Coming soon
+};
+
+/** Homepage filter chips: label key and the games they keep. */
+export const FILTERS: { id: string; label: string; match: (g: Game) => boolean }[] = [
+	{ id: 'all', label: 's355', match: () => true },
+	{ id: 'puzzle', label: 's356', match: (g) => g.category === 'puzzle' },
+	{ id: 'quiz', label: 's357', match: (g) => g.category === 'quiz' },
+	{ id: 'cozy', label: 's358', match: (g) => g.category === 'cozy' },
+	{ id: 'browser', label: 's359', match: (g) => g.availability === 'browser' },
+	{ id: 'android', label: 's360', match: (g) => g.availability === 'android' }
+];

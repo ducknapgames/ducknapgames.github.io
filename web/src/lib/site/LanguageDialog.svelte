@@ -1,19 +1,13 @@
 <script lang="ts">
-	// The language picker dialog plus the strings /assets/studio.js needs at
-	// runtime (theme labels and the homepage quiz).
+	// The language picker dialog plus the strings the page scripts read at runtime.
 	import { LANGUAGES, localized } from '../i18n/languages.ts';
 	import { current } from '../i18n/current.ts';
 
 	const { lang, route, t } = current();
 
-	const RUNTIME_STRINGS = [
-		'Switch to light mode', 'Switch to dark mode', 'Not quite. Try another character.',
-		'That’s {name}! You know your stuff.', 'Try the clues again', 'Next clue',
-		'Who does this belong to?', 'YOUR FIRST CLUE', 'YOUR NEXT CLUE',
-		'A red cap and a plumber’s wrench', 'A pair of purple seashells',
-		'A silver hammer with a short brown handle', 'Based on your browser',
-		'Thor', 'Mario', 'Luigi', 'Loki', 'Aquaman', 'Elsa', 'Belle', 'Ariel'
-	];
+	// The homepage quiz was removed with the portal redesign; only the theme
+	// switch and language suggestion strings are still read at runtime.
+	const RUNTIME_STRINGS = ['Switch to light mode', 'Switch to dark mode', 'Based on your browser'];
 	const dictionary = Object.fromEntries(RUNTIME_STRINGS.map((s) => [s, t(s)]));
 	const runtime = `<script type="application/json" id="site-translations">${JSON.stringify(dictionary).replaceAll('<', '\\u003c')}<\/script>`;
 </script>

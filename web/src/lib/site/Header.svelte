@@ -6,8 +6,9 @@
 
 	const { lang, route, t, href } = current();
 	const here = language(lang);
-	// The homepage links to its own sections; other pages link back to them.
-	const section = (id: string) => (route === '/' ? `#${id}` : href(`/#${id}`));
+	// Games are on the homepage; the studio and contact sections are on Support.
+	const games = route === '/' ? '#games' : href('/#games');
+	const onSupport = (id: string) => (route === '/support/' ? `#${id}` : href(`/support/#${id}`));
 </script>
 
 <a class="skip-link" href="#main">{t('Skip to content')}</a><header class="header wrap">
@@ -17,8 +18,8 @@
 		><span>duck nap<span class="brand-small">GAMES</span></span></a
 	>
 	<nav class="nav" aria-label={t('Main navigation')}>
-		<a href={section('games')}>{t('Our games')}</a><a href={section('studio')}>{t('The studio')}</a
-		><a class="nav-contact" href={section('contact')}>{t('Say hello')}</a>
+		<a href={games}>{t('Our games')}</a><a href={onSupport('studio')}>{t('The studio')}</a
+		><a class="nav-contact" href={onSupport('contact')}>{t('Say hello')}</a>
 		<div class="header-preferences">
 			<button class="preferences-trigger" type="button" aria-label={t('Preferences')} aria-expanded="false" aria-controls="preferences-panel"
 				><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"
@@ -35,7 +36,7 @@
 					><svg class="preferences-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg></button
 				>
 				<div class="preferences-appearance">
-					<span>{t('Appearance')}</span><button class="theme-toggle" type="button" role="switch" aria-label={t('Dark mode')} aria-checked="false" title={t('Switch to dark mode')}
+					<span>{t('Appearance')}</span><button class="theme-toggle" type="button" role="switch" aria-label={t('Dark mode')} aria-checked="true" title={t('Switch to light mode')}
 						><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"
 							><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg
 						><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"

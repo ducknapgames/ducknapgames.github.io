@@ -16,20 +16,21 @@
 	// Scripts are written as strings: a <script> tag in Svelte markup would be
 	// read as component code.
 	// theme.js runs first and blocks, so the saved colour theme applies before paint.
-	const themeScript = '<script src="/assets/theme.js?v=switch-1"><\/script>';
+	const themeScript = '<script src="/assets/theme.js?v=dark-default-1"><\/script>';
 	const scripts = [
 		'<script src="/assets/studio.js?v=localized-names-2" defer><\/script>',
 		jsonLdScript(route, lang),
 		'<script src="/assets/languages.js?v=language-picker-3" defer><\/script>',
-		'<script src="/assets/header.js?v=floating-c-6" defer><\/script>'
+		'<script src="/assets/header.js?v=floating-c-6" defer><\/script>',
+		'<script src="/assets/portal.js?v=portal-1" defer><\/script>'
 	].join('');
 </script>
 
 <svelte:head>
 	{@html themeScript}
 	<meta name="color-scheme" content="light dark" />
-	<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)" />
-	<meta name="theme-color" content="#1b1920" media="(prefers-color-scheme: dark)" />
+	<!-- Dark is the default theme; theme.js updates this after a light choice. -->
+	<meta name="theme-color" content="#1b1920" />
 	<title>{title}</title>
 	<meta name="description" content={description} />
 	<link rel="canonical" href={canonical} />
@@ -88,5 +89,6 @@
 	<link rel="alternate" hreflang="x-default" href={absolute(route, DEFAULT_LANG)} />
 	<link rel="stylesheet" href="/assets/languages.css?v=language-picker-3" />
 	<link rel="stylesheet" href="/assets/header.css?v=floating-c-6" />
+	<link rel="stylesheet" href="/assets/portal.css?v=portal-1" />
 	{@html scripts}
 </svelte:head>

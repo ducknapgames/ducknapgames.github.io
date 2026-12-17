@@ -62,3 +62,9 @@ export function translator(code: string): Translate {
 		return text;
 	};
 }
+
+/** Translation of an exact English string if the catalog has it, else the string itself. */
+export function translateIfKnown(text: string, code: string): string {
+	const key = keyByText.get(normalize(text));
+	return key ? (catalogs[code] ?? english)[key] : text;
+}

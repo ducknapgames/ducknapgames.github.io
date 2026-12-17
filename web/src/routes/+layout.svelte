@@ -1,19 +1,24 @@
 <script lang="ts">
+	import Head from '#lib/site/Head.svelte';
+	import Header from '#lib/site/Header.svelte';
+	import Footer from '#lib/site/Footer.svelte';
+	import LanguageDialog from '#lib/site/LanguageDialog.svelte';
+
 	import { page } from '$app/state';
-	import Seo from '#lib/site/Seo.svelte';
-	import LanguageLinks from '#lib/site/LanguageLinks.svelte';
 	import { splitPath } from '#lib/i18n/languages.ts';
+	import { PAGES } from '#lib/site/pages.ts';
 
 	let { children } = $props();
-	const current = $derived(splitPath(page.url.pathname));
+	// Only the ten known routes get the site chrome; anything else is an error page.
+	const known = splitPath(page.url.pathname).route in PAGES;
 </script>
 
-<Seo lang={current.lang} route={current.route} />
-
-<main id="main">
+{#if known}
+	<Head />
+	<Header />
 	{@render children()}
-</main>
-
-<footer>
-	<LanguageLinks lang={current.lang} route={current.route} />
-</footer>
+	<Footer />
+	<LanguageDialog />
+{:else}
+	{@render children()}
+{/if}

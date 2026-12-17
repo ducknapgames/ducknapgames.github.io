@@ -16,6 +16,7 @@ export default defineConfig({
 			paths: { origin: BASE },
 			prerender: {
 				// All 160 pages are listed explicitly instead of relying on link crawling.
+				crawl: false,
 				entries: ALL_PATHS.map((p) => p as `/${string}`),
 				handleHttpError: 'fail'
 			}

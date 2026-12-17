@@ -1,5 +1,6 @@
 """Check localization coverage, crawlable alternates and translated dynamic UI."""
 from pathlib import Path
+import os
 from html.parser import HTMLParser
 from html import unescape
 from urllib.parse import urlsplit
@@ -7,6 +8,9 @@ import json,re,importlib.util
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('builder',ROOT/'scripts'/'build-locales.py')
 build=importlib.util.module_from_spec(spec);spec.loader.exec_module(build)
+# The site to check or read: the repo root (current static build) by default,
+# or another folder such as web/build via the SITE_ROOT environment variable.
+SITE = Path(os.environ.get('SITE_ROOT', ROOT)).resolve()
 class Page(HTMLParser):
     def __init__(self,text):
         super().__init__();self.tags=[];self.main=False;self.skip=0;self.text=[];self.feed(text)
@@ -27,7 +31,7 @@ for code in codes:
     assert all('{name}' in data[x['key']] for x in build.CATALOG if '{name}' in x['en']),code
     assert not any(re.search('[\u202a-\u202e\u2066-\u2069]',v) for v in data.values()),f'{code}: hidden bidi controls'
     for page,route in zip(build.PAGES,build.ROUTES):
-        path=ROOT/(page if code=='en' else code+'/'+page)
+        path=SITE/(page if code=='en' else code+'/'+page)
         text=path.read_text(encoding='utf-8'); parsed=Page(text)
         # Translated postpositions can replace source punctuation after a link.
         # Languages that separate words must retain that boundary in the HTML.

@@ -1,21 +1,25 @@
 """Check consistent homepage search hints and the public PNG favicon."""
 from pathlib import Path
+import os
 from html import unescape
 import json
 import re
 import struct
 
 ROOT = Path(__file__).resolve().parents[1]
+# The site to check or read: the repo root (current static build) by default,
+# or another folder such as web/build via the SITE_ROOT environment variable.
+SITE = Path(os.environ.get('SITE_ROOT', ROOT)).resolve()
 BASE = 'https://ducknap.games'
 source = {item['key']: item['en'] for item in json.loads((ROOT / 'i18n/source.json').read_text(encoding='utf-8'))}
 catalogs = {'en': source}
 catalogs.update({p.stem: json.loads(p.read_text(encoding='utf-8')) for p in (ROOT / 'i18n/translations').glob('*.json')})
-favicon = (ROOT / 'assets/studio/favicon.png').read_bytes()
+favicon = (SITE / 'assets/studio/favicon.png').read_bytes()
 assert favicon[:8] == b'\x89PNG\r\n\x1a\n'
 assert struct.unpack('>II', favicon[16:24]) == (192, 192)
-assert (ROOT / 'assets/studio/favicon.ico').read_bytes()[:4] == b'\0\0\1\0'
+assert (SITE / 'assets/studio/favicon.ico').read_bytes()[:4] == b'\0\0\1\0'
 for code, catalog in catalogs.items():
-    page = ROOT / ('index.html' if code == 'en' else code + '/index.html')
+    page = SITE / ('index.html' if code == 'en' else code + '/index.html')
     text = page.read_text(encoding='utf-8')
     title = unescape(re.search(r'<title>(.*?)</title>', text)[1])
     assert title == catalog['s002'], (code, 'title')

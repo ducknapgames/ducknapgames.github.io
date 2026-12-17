@@ -86,6 +86,7 @@ def build(source, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--site", type=Path, default=ROOT, help="built site to read (default: repo root; web/build for SvelteKit)")
     args = parser.parse_args()
-    routes = build(ROOT, args.output.resolve())
+    routes = build(args.site.resolve(), args.output.resolve())
     print(f"Built {len(routes)} HTML redirects, a 404 fallback and ad/crawler support files.")

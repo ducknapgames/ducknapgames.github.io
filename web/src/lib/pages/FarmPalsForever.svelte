@@ -5,7 +5,7 @@
 	const { lang, route, t, href } = current();
 </script>
 
-<main id="main" class="wrap game-page-main"><nav class="breadcrumbs" aria-label={t('s113')}><a href={href('/')}>Duck Nap Games</a><span aria-hidden="true"> / </span><span aria-current="page">Farm Pals Forever</span></nav><article class="featured-game farm-showcase" id="farm-pals-forever" aria-labelledby="farm-title">
+<main id="main" class="wrap game-page-main"><nav class="breadcrumbs" aria-label={t('s113')}><a href={href('/')}>Duck Nap Games</a><span aria-hidden="true">{' / '}</span><span aria-current="page">Farm Pals Forever</span></nav><article class="featured-game farm-showcase" id="farm-pals-forever" aria-labelledby="farm-title">
             <div class="game-content">
               <div class="game-heading"><img class="game-icon" src="/assets/studio/farm-pals-icon.webp" alt="" width="512" height="512" loading="eager"><span class="game-category">{t('s069')}<br><span class="game-status status-soon">{t('s070')}</span></span></div>
               <h1 id="farm-title">Farm Pals Forever</h1>

@@ -116,9 +116,37 @@ class Document(HTMLParser):
             self.emit(('text', text))
 
 
+BLOCK = {'address', 'article', 'aside', 'blockquote', 'body', 'br', 'button', 'dd', 'dialog', 'div', 'dl', 'dt',
+         'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main',
+         'nav', 'noscript', 'ol', 'p', 'section', 'table', 'td', 'th', 'tr', 'ul'}
+
+
+def text_flow(source):
+    """Visible body text with spaces between inline elements kept.
+
+    The token comparison ignores whitespace, so this catches a lost or added
+    space next to a link or <strong>. Block boundaries become | so whitespace
+    between blocks (which never renders) does not count.
+    """
+    body = re.search(r'<body[^>]*>(.*)</body>', source, re.S)[1]
+    body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
+    # Closing tags may wrap, as in </svg\n>.
+    body = re.sub(r'<(script|style|svg)\b.*?</\1\s*>', '', body, flags=re.S)
+
+    def tag(m):
+        return '|' if m[1].lower() in BLOCK else ''
+    text = re.sub(r'</?([\w:-]+)[^>]*>', tag, body)
+    text = re.sub(r'\s+', ' ', html.unescape(text))
+    return re.sub(r' ?\| ?', '|', text).strip()
+
+
 def compare_documents(route, old, new):
     a, b = Document(old), Document(new)
     problems = []
+    fa, fb = text_flow(old), text_flow(new)
+    if fa != fb:
+        i = next(i for i, (x, y) in enumerate(zip(fa + '\0', fb + '\0')) if x != y)
+        problems.append(f'{route} text spacing differs near:\n    old {fa[max(0, i - 50):i + 30]!r}\n    new {fb[max(0, i - 50):i + 30]!r}')
     for token in sorted(set(a.head) | set(b.head), key=repr):
         if a.head[token] != b.head[token]:
             problems.append(f'{route} head: {a.head[token]} vs {b.head[token]} x {str(token)[:160]}')

@@ -1,4 +1,4 @@
-// Port of PlainText and the games.json fact extraction from the former build-locales.py:
+// Port of PlainText from the former build-locales.py:
 // turns a rendered page's <main> into the plain-text copy served as index.md.
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -40,11 +40,4 @@ export function plainText(html: string): string {
 	}
 	const text = parts.join('').replace(/\n\n\s*\n\n/g, '\n\n').trim();
 	return text.split(/\r?\n/).map((line) => line.trimEnd()).join('\n') + '\n';
-}
-
-/** Visible facts from a game page's <ul class="game-facts">. */
-export function gameFacts(html: string): string[] | undefined {
-	const list = /<ul class="game-facts"[^>]*>([\s\S]*?)<\/ul>/.exec(html);
-	if (!list) return undefined;
-	return [...list[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => norm(m[1].replace(/<[^>]+>/g, ' ')));
 }

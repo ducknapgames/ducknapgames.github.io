@@ -1,13 +1,10 @@
 <script lang="ts">
-	// One route for the three game landing pages. Step 5 (catalog) replaces
-	// these three components with a single data-driven game page.
+	// Every game landing page uses the same template; its content comes from games.ts.
 	import { page } from '$app/state';
-	import WhoseStuff from '#lib/pages/WhoseStuff.svelte';
-	import FoxOnIce from '#lib/pages/FoxOnIce.svelte';
-	import FarmPalsForever from '#lib/pages/FarmPalsForever.svelte';
+	import GamePage from '#lib/pages/GamePage.svelte';
+	import { gameBySlug } from '#lib/site/games.ts';
 
-	const pages = { 'whose-stuff': WhoseStuff, 'fox-on-ice': FoxOnIce, 'farm-pals-forever': FarmPalsForever };
-	const Game = pages[page.params.game as keyof typeof pages];
+	const game = gameBySlug(page.params.game ?? '')!;
 </script>
 
-<Game />
+<GamePage {game} />

@@ -55,17 +55,19 @@ for code in codes:
         if page in {'games/whose-stuff/privacy/index.html','games/farm-pals-forever/privacy/index.html'}:
             assert data[build.KEYS['Read the website privacy policy']] in parsed.text,f'{path}: missing website-policy reference'
         dictionary=json.loads(re.search(r'<script type="application/json" id="site-translations">(.*?)</script>',text,re.S)[1])
-        assert dictionary['That’s {name}! You know your stuff.']==data[build.KEYS['That’s {name}! You know your stuff.']],path
-        assert dictionary['Switch to light mode']==data[build.KEYS['Switch to light mode']],path
-        for name in ['Thor','Mario','Luigi','Loki','Aquaman','Elsa','Belle','Ariel']:
+        for name in ['Switch to light mode','Switch to dark mode','Based on your browser']:
             assert dictionary[name]==data[build.KEYS[name]],(path,name)
         if page=='index.html':
-            answers=re.findall(r'<button[^>]+data-answer="([^"]+)"[^>]*>(.*?)</button',text,re.S)
-            assert [name for name,_ in answers]==['Thor','Mario','Luigi'],path
-            assert all(build.norm(label)==data[build.KEYS[name]] for name,label in answers),path
+            # Portal homepage: translated filter chips and a card for every game.
+            filters=re.findall(r'<button[^>]+class="filter"[^>]*>(.*?)</button',text,re.S)
+            assert [build.norm(x) for x in filters]==[data[k] for k in ['s355','s356','s357','s358','s359','s360']],path
+            cards=re.findall(r'<a class="portal-card" href="([^"]+)"',text)
+            assert cards==[build.localized(f'/games/{g}/',code) for g in ['fox-on-ice','whose-stuff','farm-pals-forever']],path
+        if page.startswith('games/') and page.count('/')==2:
+            assert f'<dt>{data["s364"]}</dt>' in text,f'{path}: untranslated game facts'
         for s in parsed.text:
             key=build.KEYS.get(s)
             if code!='en' and key:
                 assert data[key]==s,f'{path}: untranslated main text {s[:90]}'
         if code!='en':assert path.with_suffix('.md').exists(),path
-print(f'PASS: 16 complete catalogs; {len(codes)*len(build.PAGES)} pages; RTL, localized routes, reciprocal alternates, quiz/theme copy and plain-text pages.')
+print(f'PASS: 16 complete catalogs; {len(codes)*len(build.PAGES)} pages; RTL, localized routes, reciprocal alternates, portal filters, game facts, theme copy and plain-text pages.')

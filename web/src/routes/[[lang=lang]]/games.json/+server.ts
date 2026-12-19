@@ -27,6 +27,7 @@ export function GET({ params }) {
 			game.status = t('Available on Google Play.');
 			game.features!.push(t('The Android game contains ads and optional in-app purchases. Offline gameplay is available; ads, purchases and online services need a connection.'));
 		}
+		if (game.id === 'cyber-drive-2049') game.status = t('Free to play in your browser on Playgama.');
 		if (game.id === 'fox-on-ice') game.status = t('Browser demo available.');
 	}
 	return new Response(JSON.stringify(out, null, 2) + '\n', { headers: { 'content-type': 'application/json' } });

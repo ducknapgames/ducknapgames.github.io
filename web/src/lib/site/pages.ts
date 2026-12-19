@@ -1,4 +1,4 @@
-// The ten translated routes with their search metadata keys and page layout.
+// The eleven translated routes with their search metadata keys and page layout.
 import { BASE, PREFIXED, localized } from '../i18n/languages.ts';
 
 export type HeadKind = 'home' | 'game' | 'legal';
@@ -10,6 +10,8 @@ export interface PageMeta {
 	head: HeadKind;
 	/** Page links to a plain-text index.md copy of itself. */
 	markdown?: boolean;
+	/** Reachable by direct link only: noindex and left out of the sitemap. */
+	unlisted?: boolean;
 	bodyClass?: string;
 }
 
@@ -19,7 +21,8 @@ export const PAGES: Record<string, PageMeta> = {
 	'/games/whose-stuff/privacy/': { title: 's155', description: 's154', head: 'legal' },
 	'/games/whose-stuff/delete-data/': { title: 's199', description: 's198', head: 'legal' },
 	'/games/fox-on-ice/': { title: 's121', description: 's106', head: 'game', markdown: true, bodyClass: 'studio-home game-page' },
-	'/games/farm-pals-forever/': { title: 's124', description: 's109', head: 'game', markdown: true, bodyClass: 'studio-home game-page' },
+	'/games/cyber-drive-2049/': { title: 's374', description: 's373', head: 'game', markdown: true, bodyClass: 'studio-home game-page' },
+	'/games/farm-pals-forever/': { title: 's124', description: 's109', head: 'game', markdown: true, unlisted: true, bodyClass: 'studio-home game-page' },
 	'/games/farm-pals-forever/privacy/': { title: 's225', description: 's224', head: 'legal' },
 	'/privacy/': { title: 's128', description: 's351', head: 'legal' },
 	'/privacy/website/': { title: 's317', description: 's318', head: 'legal', markdown: true },
@@ -28,12 +31,12 @@ export const PAGES: Record<string, PageMeta> = {
 
 export const ROUTES = Object.keys(PAGES);
 /** Game slugs that have a translated landing page. */
-export const GAME_SLUGS = ['whose-stuff', 'fox-on-ice', 'farm-pals-forever'];
+export const GAME_SLUGS = ['whose-stuff', 'fox-on-ice', 'cyber-drive-2049', 'farm-pals-forever'];
 
 /** English-only pages served as static files, listed in the sitemap without alternates. */
 export const ENGLISH_ONLY = ['/games/cyber-drive-2049/privacy/'];
 
-/** Every prerendered page: 10 routes x 16 languages. */
+/** Every prerendered page: 11 routes x 16 languages. */
 export const PAGE_PATHS = ROUTES.flatMap((r) => [r, ...PREFIXED.map((c) => localized(r, c))]);
 
 /**
@@ -52,7 +55,7 @@ export const CATALOG_PATHS = PREFIXED.map((c) => `/${c}/games.json`);
 export const ALL_PATHS = [...PAGE_PATHS, ...MARKDOWN_PATHS, ...CATALOG_PATHS, '/sitemap.xml'];
 
 /** Template order of the former build-locales.py (sorted template paths), used for the sitemap. */
-export const SITEMAP_ORDER = [...ROUTES].sort((a, b) => {
+export const SITEMAP_ORDER = ROUTES.filter((r) => !PAGES[r].unlisted).sort((a, b) => {
 	const file = (r: string) => (r === '/' ? 'index.html' : r.slice(1) + 'index.html');
 	return file(a) < file(b) ? -1 : 1;
 });

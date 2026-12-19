@@ -33,7 +33,7 @@
 				<a class="btn btn-ghost" href={href(`/games/${featured.slug}/`)}>{t('s353')}</a>
 			</div>
 		</div>
-		<div class="featured-art">
+		<div class="featured-art" class:is-fill={featured.artFill}>
 			<img src={featured.art} alt={t(featured.artAlt)} width={featured.artWidth} height={featured.artHeight} loading="eager" fetchpriority="high" />
 		</div>
 	</article>

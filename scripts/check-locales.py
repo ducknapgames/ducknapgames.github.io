@@ -60,14 +60,15 @@ for code in codes:
         if page=='index.html':
             # Portal homepage: translated filter chips and a card for every game.
             filters=re.findall(r'<button[^>]+class="filter"[^>]*>(.*?)</button',text,re.S)
-            assert [build.norm(x) for x in filters]==[data[k] for k in ['s355','s356','s357','s358','s359','s360']],path
+            assert [build.norm(x) for x in filters]==[data[k] for k in ['s355','s356','s357','s378','s359','s360']],path
             if code!='en':
                 # Hidden UI (empty-state message, JS-only filter chips) must stay out of the plain text.
                 md=path.with_suffix('.md').read_text(encoding='utf-8')
                 assert data['s363'] not in md,f'{path}: hidden empty-state message in Markdown'
-                assert ' '.join(data[k] for k in ['s355','s356','s357','s358','s359','s360']) not in md,f'{path}: hidden filter chips in Markdown'
+                assert ' '.join(data[k] for k in ['s355','s356','s357','s378','s359','s360']) not in md,f'{path}: hidden filter chips in Markdown'
+            assert 'farm-pals' not in text.lower(),f'{path}: hidden game on the homepage'
             cards=re.findall(r'<a class="portal-card" href="([^"]+)"',text)
-            assert cards==[build.localized(f'/games/{g}/',code) for g in ['fox-on-ice','whose-stuff','farm-pals-forever']],path
+            assert cards==[build.localized(f'/games/{g}/',code) for g in ['cyber-drive-2049','fox-on-ice','whose-stuff']],path
         if page.startswith('games/') and page.count('/')==2:
             assert f'<dt>{data["s364"]}</dt>' in text,f'{path}: untranslated game facts'
         for s in parsed.text:

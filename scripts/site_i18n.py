@@ -24,6 +24,7 @@ CATALOG = json.loads((ROOT/'i18n'/'source.json').read_text(encoding='utf-8'))
 KEYS = {x['en']: x['key'] for x in CATALOG}
 # Built page files, relative to a language root, in the old template order.
 PAGES = [
+    'games/cyber-drive-2049/index.html',
     'games/farm-pals-forever/index.html', 'games/farm-pals-forever/privacy/index.html',
     'games/fox-on-ice/index.html', 'games/whose-stuff/delete-data/index.html',
     'games/whose-stuff/index.html', 'games/whose-stuff/privacy/index.html',

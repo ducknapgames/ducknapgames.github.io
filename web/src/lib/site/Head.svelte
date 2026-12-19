@@ -53,7 +53,7 @@
 		<link rel="stylesheet" href="/assets/site.css?v=light-borders-9" />
 	{/if}
 
-	<meta name="robots" content="index,follow,max-image-preview:large" />
+	<meta name="robots" content={meta.unlisted ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
 	<meta property="og:site_name" content="Duck Nap Games" />
 	<meta property="og:locale" content={language(lang).ogLocale} />
 	<meta property="og:title" content={title} />
@@ -89,6 +89,6 @@
 	<link rel="alternate" hreflang="x-default" href={absolute(route, DEFAULT_LANG)} />
 	<link rel="stylesheet" href="/assets/languages.css?v=language-picker-3" />
 	<link rel="stylesheet" href="/assets/header.css?v=floating-c-6" />
-	<link rel="stylesheet" href="/assets/portal.css?v=portal-1" />
+	<link rel="stylesheet" href="/assets/portal.css?v=portal-2" />
 	{@html scripts}
 </svelte:head>

@@ -2,7 +2,7 @@
 // game page. Text values are i18n catalog keys (see i18n/source.json).
 
 export type Availability = 'browser' | 'android' | 'soon';
-export type Category = 'puzzle' | 'quiz' | 'cozy';
+export type Category = 'puzzle' | 'quiz' | 'cozy' | 'driving';
 
 export interface Fact {
 	/** Shown as-is (a number or a translated word). */
@@ -13,6 +13,8 @@ export interface Fact {
 }
 
 export interface Game {
+	/** Not listed anywhere; its page and policy stay reachable by direct link (noindex). */
+	hidden?: boolean;
 	slug: string;
 	name: string;
 	category: Category;
@@ -24,6 +26,8 @@ export interface Game {
 	artAlt: string;
 	artWidth: number;
 	artHeight: number;
+	/** Full-bleed cover picture: fills its panel instead of standing on the tint. */
+	artFill?: boolean;
 	/** Panel colour behind the artwork (both themes). */
 	tint: string;
 	genre: string; // e.g. s107 "Sliding puzzle"
@@ -38,7 +42,35 @@ export interface Game {
 	about: { heading: string; text: string; availability: string; extra?: string };
 }
 
-export const GAMES: Game[] = [
+const ALL_GAMES: Game[] = [
+	{
+		slug: 'cyber-drive-2049',
+		name: 'Cyber Drive 2049',
+		category: 'driving',
+		availability: 'browser',
+		icon: '/assets/studio/cyber-drive-2049-icon.webp',
+		art: '/assets/studio/cyber-drive-2049.webp',
+		artAlt: 's377',
+		artWidth: 1280,
+		artHeight: 720,
+		artFill: true,
+		tint: '#3b1d6b',
+		genre: 's366',
+		platform: 's108',
+		pitch: 's367',
+		description: 's368',
+		facts: [
+			{ value: '17', label: 's369' },
+			{ value: '30+', label: 's370' },
+			{ value: '20', label: 's371' }
+		],
+		cta: { href: 'https://playgama.com/game/cyber-drive-2049', label: 's372', external: true },
+		links: [
+			{ href: '/support/#cyber-drive-2049', label: 's048' },
+			{ href: 'https://discord.gg/hSvPDagmDz', label: 's064', external: true }
+		],
+		about: { heading: 's375', text: 's373', availability: 's376', extra: 's381' }
+	},
 	{
 		slug: 'fox-on-ice',
 		name: 'Fox on Ice',
@@ -97,6 +129,7 @@ export const GAMES: Game[] = [
 	},
 	{
 		slug: 'farm-pals-forever',
+		hidden: true,
 		name: 'Farm Pals Forever',
 		category: 'cozy',
 		availability: 'soon',
@@ -116,16 +149,19 @@ export const GAMES: Game[] = [
 		cta: { href: 'mailto:ducknapgames@gmail.com?subject=Farm%20Pals%20Forever', label: 's076', external: false },
 		links: [
 			{ href: '/games/farm-pals-forever/privacy/', label: 's046' },
-			{ href: '/support/#farm-pals-forever', label: 's048' }
+			{ href: '/support/', label: 's048' }
 		],
 		about: { heading: 's125', text: 's109', availability: 's126' }
 	}
 ];
 
-/** The game in the homepage's featured slot. */
-export const FEATURED = 'fox-on-ice';
+/** Games shown on the site. */
+export const GAMES = ALL_GAMES.filter((g) => !g.hidden);
 
-export const gameBySlug = (slug: string) => GAMES.find((g) => g.slug === slug);
+/** The game in the homepage's featured slot. */
+export const FEATURED = 'cyber-drive-2049';
+
+export const gameBySlug = (slug: string) => ALL_GAMES.find((g) => g.slug === slug);
 
 /** Status tag on cards and the featured slot. */
 export const AVAILABILITY_LABEL: Record<Availability, string> = {
@@ -139,7 +175,7 @@ export const FILTERS: { id: string; label: string; match: (g: Game) => boolean }
 	{ id: 'all', label: 's355', match: () => true },
 	{ id: 'puzzle', label: 's356', match: (g) => g.category === 'puzzle' },
 	{ id: 'quiz', label: 's357', match: (g) => g.category === 'quiz' },
-	{ id: 'cozy', label: 's358', match: (g) => g.category === 'cozy' },
+	{ id: 'driving', label: 's378', match: (g) => g.category === 'driving' },
 	{ id: 'browser', label: 's359', match: (g) => g.availability === 'browser' },
 	{ id: 'android', label: 's360', match: (g) => g.availability === 'android' }
 ];

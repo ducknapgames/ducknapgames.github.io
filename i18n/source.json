@@ -1,7 +1,7 @@
 [
   {
     "key": "s001",
-    "en": "Can you name the character from one clue? Play Whose Stuff? on Android, try Fox on Ice in your browser, and discover what we’re making next.",
+    "en": "Race through a 3D city in Cyber Drive 2049, slide to the den in Fox on Ice, or name the character from one clue in Whose Stuff? on Android.",
     "context": [
       "index.html / metadata",
       "index.html / structured data description"
@@ -1165,7 +1165,7 @@
   },
   {
     "key": "s137",
-    "en": "Contact Duck Nap Games for Farm Pals Forever, Whose Stuff? Character Quiz, purchases, and privacy requests.",
+    "en": "Contact Duck Nap Games for Cyber Drive 2049, Whose Stuff? Character Quiz, purchases, and privacy requests.",
     "context": [
       "support/index.html / metadata",
       "support/index.html / structured data description"
@@ -2784,6 +2784,118 @@
     "en": "Plays on",
     "context": [
       "web/src/lib/pages/GamePage.svelte / fact label: platform the game runs on"
+    ]
+  },
+  {
+    "key": "s366",
+    "en": "Open-world driving",
+    "context": [
+      "web/src/lib/site/games.ts / genre"
+    ]
+  },
+  {
+    "key": "s367",
+    "en": "Outrun the police. Fly through rings.",
+    "context": [
+      "web/src/lib/site/games.ts / pitch"
+    ]
+  },
+  {
+    "key": "s368",
+    "en": "Drift through traffic, hit the nitro and go wherever you like in a 3D island city.",
+    "context": [
+      "web/src/lib/site/games.ts / description"
+    ]
+  },
+  {
+    "key": "s369",
+    "en": "cars to collect",
+    "context": [
+      "web/src/lib/site/games.ts / fact label after 17"
+    ]
+  },
+  {
+    "key": "s370",
+    "en": "missions",
+    "context": [
+      "web/src/lib/site/games.ts / fact label after 30+"
+    ]
+  },
+  {
+    "key": "s371",
+    "en": "hidden stars",
+    "context": [
+      "web/src/lib/site/games.ts / fact label after 20"
+    ]
+  },
+  {
+    "key": "s372",
+    "en": "Play on Playgama",
+    "context": [
+      "web/src/lib/site/games.ts / call to action; Playgama is a website name"
+    ]
+  },
+  {
+    "key": "s373",
+    "en": "Outrun the police, drift and jump through stunt rings in Cyber Drive 2049, a free 3D open-world driving game with 17 cars and over 30 missions.",
+    "context": [
+      "web/src/lib/site/games.ts / about text, page metadata and structured data description"
+    ]
+  },
+  {
+    "key": "s374",
+    "en": "Cyber Drive 2049 — Open-World Driving Game | Duck Nap Games",
+    "context": [
+      "web/src/lib/site/pages.ts / page title"
+    ]
+  },
+  {
+    "key": "s375",
+    "en": "About Cyber Drive 2049",
+    "context": [
+      "web/src/lib/site/games.ts / about heading"
+    ]
+  },
+  {
+    "key": "s376",
+    "en": "Free to play in your browser on Playgama.",
+    "context": [
+      "web/src/lib/site/games.ts / availability"
+    ]
+  },
+  {
+    "key": "s377",
+    "en": "A purple sports car jumps through a glowing orange ring above the sea at sunset, with the Cyber Drive 2049 title",
+    "context": [
+      "web/src/lib/site/games.ts / artwork description"
+    ]
+  },
+  {
+    "key": "s378",
+    "en": "Driving",
+    "context": [
+      "web/src/lib/pages/Home.svelte / filter chip"
+    ]
+  },
+  {
+    "key": "s379",
+    "en": "For questions or feedback about Cyber Drive 2049, email us with your device and browser.",
+    "context": [
+      "web/src/lib/pages/Support.svelte / Cyber Drive 2049 section"
+    ]
+  },
+  {
+    "key": "s380",
+    "en": "Email about Cyber Drive 2049",
+    "context": [
+      "web/src/lib/pages/Support.svelte / email link"
+    ]
+  },
+  {
+    "key": "s381",
+    "en": "The game opens on Playgama, a separate website that shows ads and has its own privacy policy.",
+    "context": [
+      "web/src/lib/site/games.ts / about, hosting note"
     ]
   }
 ]

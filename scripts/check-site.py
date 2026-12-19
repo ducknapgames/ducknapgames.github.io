@@ -37,7 +37,10 @@ for p, page in pages.items():
     if p.name != 'privacy.html':
         expected = BASE + ('/' if p == SITE / 'index.html' else '/' + p.relative_to(SITE).as_posix().removesuffix('index.html'))
         assert canon[0] == expected, f'Wrong canonical: {p}'
-        canonicals.extend(canon)
+        # Unlisted pages (a hidden game) are noindex and stay out of the sitemap.
+        unlisted = any(a.get('name') == 'robots' and 'noindex' in a.get('content', '') for t, a in page.tags if t == 'meta')
+        assert unlisted == (p.parent.name == 'farm-pals-forever'), f'Unexpected robots setting: {p}'
+        if not unlisted: canonicals.extend(canon)
         assert len(re.findall(r'<title>.*?</title>', text, re.S)) == 1
         for key in ['description', 'robots', 'twitter:card']:
             assert len([a for t,a in page.tags if t=='meta' and a.get('name')==key and a.get('content')]) == 1, (p,key)

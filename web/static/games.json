@@ -4,6 +4,22 @@
   "contact": "ducknapgames@gmail.com",
   "games": [
     {
+      "id": "cyber-drive-2049",
+      "name": "Cyber Drive 2049",
+      "description": "Outrun the police, drift and jump through stunt rings in Cyber Drive 2049, a free 3D open-world driving game with 17 cars and over 30 missions.",
+      "genre": "Open-world driving",
+      "status": "Free to play in your browser on Playgama",
+      "features": [
+        "17 cars to collect",
+        "30+ missions",
+        "20 hidden stars"
+      ],
+      "url": "https://ducknap.games/games/cyber-drive-2049/",
+      "play_url": "https://playgama.com/game/cyber-drive-2049",
+      "platform": "Web browser",
+      "icon": "https://ducknap.games/assets/studio/cyber-drive-2049-icon.webp"
+    },
+    {
       "id": "whose-stuff",
       "name": "Whose Stuff? Character Quiz",
       "description": "Find 100 characters from their iconic belongings in Whose Stuff? Character Quiz. Play on Android, enjoy offline puzzles, and choose from 16 languages.",
@@ -36,19 +52,6 @@
       "play_url": "https://fox-on-ice.ducknap.games/",
       "platform": "Web browser",
       "icon": "https://ducknap.games/assets/studio/fox-on-ice-icon.png"
-    },
-    {
-      "id": "farm-pals-forever",
-      "name": "Farm Pals Forever",
-      "description": "Meet Farm Pals Forever, a cozy farming game with 100 crops and 20 animal neighbors. Grow crops, grow friendships, and contact Duck Nap Games for availability.",
-      "genre": "Cozy farming",
-      "status": "Coming soon",
-      "features": [
-        "100 crops",
-        "20 animal neighbors"
-      ],
-      "url": "https://ducknap.games/games/farm-pals-forever/",
-      "icon": "https://ducknap.games/assets/studio/farm-pals-icon.webp"
     }
   ]
 }

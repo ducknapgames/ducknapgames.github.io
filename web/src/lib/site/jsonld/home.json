@@ -28,6 +28,20 @@
 		},
 		{
 			"@type": "VideoGame",
+			"@id": "https://ducknap.games/games/cyber-drive-2049/#game",
+			"name": "Cyber Drive 2049",
+			"url": "https://ducknap.games/games/cyber-drive-2049/",
+			"description": "Outrun the police, drift and jump through stunt rings in Cyber Drive 2049, a free 3D open-world driving game with 17 cars and over 30 missions.",
+			"image": "https://ducknap.games/assets/studio/cyber-drive-2049-icon.webp",
+			"genre": "Open-world driving",
+			"publisher": {
+				"@id": "https://ducknap.games/#studio"
+			},
+			"gamePlatform": "Web browser",
+			"sameAs": "https://playgama.com/game/cyber-drive-2049"
+		},
+		{
+			"@type": "VideoGame",
 			"@id": "https://ducknap.games/games/whose-stuff/#game",
 			"name": "Whose Stuff? Character Quiz",
 			"url": "https://ducknap.games/games/whose-stuff/",
@@ -55,18 +69,6 @@
 			"sameAs": "https://fox-on-ice.ducknap.games/"
 		},
 		{
-			"@type": "VideoGame",
-			"@id": "https://ducknap.games/games/farm-pals-forever/#game",
-			"name": "Farm Pals Forever",
-			"url": "https://ducknap.games/games/farm-pals-forever/",
-			"description": "Meet Farm Pals Forever, a cozy farming game with 100 crops and 20 animal neighbors. Grow crops, grow friendships, and contact Duck Nap Games for availability.",
-			"image": "https://ducknap.games/assets/studio/farm-pals-icon.webp",
-			"genre": "Cozy farming",
-			"publisher": {
-				"@id": "https://ducknap.games/#studio"
-			}
-		},
-		{
 			"@type": "ItemList",
 			"@id": "https://ducknap.games/#games",
 			"name": "Duck Nap Games games",
@@ -74,8 +76,8 @@
 				{
 					"@type": "ListItem",
 					"position": 1,
-					"url": "https://ducknap.games/games/whose-stuff/",
-					"name": "Whose Stuff? Character Quiz"
+					"url": "https://ducknap.games/games/cyber-drive-2049/",
+					"name": "Cyber Drive 2049"
 				},
 				{
 					"@type": "ListItem",
@@ -86,8 +88,8 @@
 				{
 					"@type": "ListItem",
 					"position": 3,
-					"url": "https://ducknap.games/games/farm-pals-forever/",
-					"name": "Farm Pals Forever"
+					"url": "https://ducknap.games/games/whose-stuff/",
+					"name": "Whose Stuff? Character Quiz"
 				}
 			]
 		},
@@ -96,7 +98,7 @@
 			"@id": "https://ducknap.games/#webpage",
 			"url": "https://ducknap.games/",
 			"name": "Duck Nap Games | Playful Puzzles & Character Quizzes",
-			"description": "Can you name the character from one clue? Play Whose Stuff? on Android, try Fox on Ice in your browser, and discover what we’re making next.",
+			"description": "Race through a 3D city in Cyber Drive 2049, slide to the den in Fox on Ice, or name the character from one clue in Whose Stuff? on Android.",
 			"isPartOf": {
 				"@id": "https://ducknap.games/#website"
 			},

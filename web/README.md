@@ -26,7 +26,7 @@ npm run build    # static site in build/
   placeholder. In components use `current()` from `src/lib/i18n/current.ts` for
   `t` (pass a key such as `'s138'` or the exact English text), `href` (localizes
   internal links), `lang` and `route`.
-- `src/lib/site/pages.ts` lists the ten routes with their title/description keys,
+- `src/lib/site/pages.ts` lists the eleven routes with their title/description keys,
   head kind (home, game, legal) and body class. `Head.svelte` writes all head tags;
   JSON-LD comes from `src/lib/site/jsonld/*.json` and is localized by `schema.ts`.
 - Shared chrome: `Header.svelte` (navigation and preferences panel),
@@ -35,13 +35,15 @@ npm run build    # static site in build/
 - Page bodies live in `src/lib/pages/*.svelte`. The homepage (featured game +
   filterable grid) and the shared game page (`GamePage.svelte`) read the games
   from `src/lib/site/games.ts`: add a game there (plus its route slug in
-  `pages.ts`, its JSON-LD file and its `static/games.json` entry). Their styles
+  `pages.ts`, its JSON-LD file and its `static/games.json` entry). `hidden: true`
+  on a game plus `unlisted: true` on its page take it off the site while its
+  address and privacy policy keep working (Farm Pals Forever). Their styles
   are in `static/assets/portal.css`; `static/assets/portal.js` runs the filter
   chips (without JavaScript every game stays listed).
 - Dark is the default theme (`data-theme="dark"` on `<html>`, `theme.js`); the
   switch still offers the light theme. Portal styles use the theme variables.
 - Generated files are prerendered endpoints: `sitemap.xml`, the 15 translated
-  `/<code>/games.json` catalogs and 151 `index.md` plain-text copies (made from
+  `/<code>/games.json` catalogs and 166 `index.md` plain-text copies (made from
   the rendered pages by `src/lib/site/plaintext.ts`).
 - Hand-written public files are in `static/`: assets, robots.txt, app-ads.txt,
   llms.txt, the English games.json and index.md files, the legacy privacy.html

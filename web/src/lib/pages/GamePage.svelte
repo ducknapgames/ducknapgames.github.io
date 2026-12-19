@@ -9,7 +9,7 @@
 	const { t, href } = current();
 	const label = (key: string) => (/^s\d{3}$/.test(key) ? t(key) : key);
 	const others = $derived(GAMES.filter((g) => g.slug !== game.slug));
-	const artKind = $derived(game.art === game.icon ? 'is-icon' : game.artHeight > game.artWidth ? 'is-screenshot' : '');
+	const artKind = $derived(game.artFill ? 'is-fill' : game.art === game.icon ? 'is-icon' : game.artHeight > game.artWidth ? 'is-screenshot' : '');
 	const external = (e?: boolean) => (e ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 </script>
 

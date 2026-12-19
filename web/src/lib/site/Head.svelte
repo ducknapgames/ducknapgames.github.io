@@ -3,6 +3,7 @@
 	// JSON-LD and the stylesheet/script set for the page kind.
 	import { CODES, DEFAULT_LANG, language, localized } from '../i18n/languages.ts';
 	import { current } from '../i18n/current.ts';
+	import { gameBySlug } from './games.ts';
 	import { PAGES, absolute } from './pages.ts';
 	import { jsonLdScript } from './schema.ts';
 
@@ -11,8 +12,11 @@
 	const title = t(meta.title);
 	const description = t(meta.description);
 	const canonical = absolute(route, lang);
-	const image = `https://ducknap.games/assets/studio/${meta.head === 'home' ? 'search-preview-v2.jpg' : 'social-preview.jpg'}`;
-	const imageAlt = t('s003');
+	// Game pages share their own picture; every other page shares the studio one.
+	const game = meta.head === 'game' ? gameBySlug(route.split('/')[2]) : undefined;
+	const own = game && !game.hidden ? game : undefined;
+	const image = `https://ducknap.games/assets/studio/${own ? `share-${own.slug}.jpg` : 'search-preview-v3.jpg'}`;
+	const imageAlt = own ? `${own.name} | Duck Nap Games` : t('s003');
 	// Scripts are written as strings: a <script> tag in Svelte markup would be
 	// read as component code.
 	// theme.js runs first and blocks, so the saved colour theme applies before paint.
@@ -89,6 +93,6 @@
 	<link rel="alternate" hreflang="x-default" href={absolute(route, DEFAULT_LANG)} />
 	<link rel="stylesheet" href="/assets/languages.css?v=language-picker-3" />
 	<link rel="stylesheet" href="/assets/header.css?v=floating-c-6" />
-	<link rel="stylesheet" href="/assets/portal.css?v=portal-2" />
+	<link rel="stylesheet" href="/assets/portal.css?v=portal-3" />
 	{@html scripts}
 </svelte:head>

@@ -32,7 +32,10 @@
 			"name": "Cyber Drive 2049",
 			"url": "https://ducknap.games/games/cyber-drive-2049/",
 			"description": "Outrun the police, drift and jump through stunt rings in Cyber Drive 2049, a free 3D open-world driving game with 17 cars and over 30 missions.",
-			"image": "https://ducknap.games/assets/studio/cyber-drive-2049-icon.webp",
+			"image": [
+				"https://ducknap.games/assets/studio/cyber-drive-2049-icon.webp",
+				"https://ducknap.games/assets/studio/share-cyber-drive-2049.jpg"
+			],
 			"genre": "Open-world driving",
 			"publisher": {
 				"@id": "https://ducknap.games/#studio"

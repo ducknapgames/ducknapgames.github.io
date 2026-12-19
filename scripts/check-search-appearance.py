@@ -29,13 +29,18 @@ for code, catalog in catalogs.items():
         match = re.search(r'<meta property="' + key + r'" content="([^"]+)"', text)
         assert match and unescape(match[1]) == value, (code, key)
     assert '/assets/studio/favicon.png' in text, code
-    assert BASE + '/assets/studio/search-preview-v2.jpg' in text, code
+    assert BASE + '/assets/studio/search-preview-v3.jpg' in text, code
     graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)[1])['@graph']
     website = next(node for node in graph if node['@type'] == 'WebSite')
     assert website['name'] == 'Duck Nap Games', code
     collection = next(node for node in graph if node['@type'] == 'CollectionPage')
     assert collection['name'] == title and collection['description'] == description, code
     image = next(node for node in graph if node['@id'] == collection['primaryImageOfPage']['@id'])
-    assert image['url'] == BASE + '/assets/studio/search-square-v2.jpg', code
+    assert image['url'] == BASE + '/assets/studio/search-square-v3.jpg', code
     assert (image['width'], image['height']) == (800, 800), code
+for slug in ['cyber-drive-2049', 'fox-on-ice', 'whose-stuff']:
+    text = (SITE / 'games' / slug / 'index.html').read_text(encoding='utf-8')
+    assert f'property="og:image" content="{BASE}/assets/studio/share-{slug}.jpg"' in text, (slug, 'share picture')
+    data = (SITE / f'assets/studio/share-{slug}.jpg').read_bytes()
+    assert data[:2] == b'\xff\xd8' and len(data) < 300_000, (slug, 'share picture file')
 print(f'PASS: {len(catalogs)} homepage titles/descriptions, stable site name, square/wide image hints and 192px PNG favicon.')

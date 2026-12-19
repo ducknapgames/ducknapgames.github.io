@@ -40,6 +40,10 @@ export interface Game {
 	links: { href: string; label: string; external?: boolean }[];
 	/** "About" block on the game page: heading, description, availability. */
 	about: { heading: string; text: string; availability: string; extra?: string };
+	/** Longer sections on the game page (heading, then a list). */
+	sections?: { heading: string; items: string[] }[];
+	/** 960x540 screenshots on the game page. */
+	screenshots?: { heading: string; images: { src: string; alt: string }[] };
 }
 
 const ALL_GAMES: Game[] = [
@@ -69,7 +73,20 @@ const ALL_GAMES: Game[] = [
 			{ href: '/support/#cyber-drive-2049', label: 's048' },
 			{ href: 'https://discord.gg/hSvPDagmDz', label: 's064', external: true }
 		],
-		about: { heading: 's375', text: 's373', availability: 's376', extra: 's381' }
+		about: { heading: 's375', text: 's373', availability: 's376', extra: 's381' },
+		sections: [
+			{ heading: 's382', items: ['s383', 's384', 's385', 's386'] },
+			{ heading: 's387', items: ['s388', 's389'] }
+		],
+		screenshots: {
+			heading: 's390',
+			images: [
+				{ src: '/assets/studio/cyber-drive-2049-ring.webp', alt: 's391' },
+				{ src: '/assets/studio/cyber-drive-2049-chase.webp', alt: 's392' },
+				{ src: '/assets/studio/cyber-drive-2049-loop.webp', alt: 's393' },
+				{ src: '/assets/studio/cyber-drive-2049-garage.webp', alt: 's394' }
+			]
+		}
 	},
 	{
 		slug: 'fox-on-ice',

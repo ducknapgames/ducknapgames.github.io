@@ -32,7 +32,10 @@
 			"name": "Whose Stuff? Character Quiz",
 			"url": "https://ducknap.games/games/whose-stuff/",
 			"description": "Find 100 characters from their iconic belongings in Whose Stuff? Character Quiz. Play on Android, enjoy offline puzzles, and choose from 16 languages.",
-			"image": "https://ducknap.games/assets/studio/whose-stuff-icon.webp",
+			"image": [
+				"https://ducknap.games/assets/studio/whose-stuff-icon.webp",
+				"https://ducknap.games/assets/studio/share-whose-stuff.jpg"
+			],
 			"genre": "Character quiz",
 			"publisher": {
 				"@id": "https://ducknap.games/#studio"

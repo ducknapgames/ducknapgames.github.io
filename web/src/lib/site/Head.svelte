@@ -93,6 +93,6 @@
 	<link rel="alternate" hreflang="x-default" href={absolute(route, DEFAULT_LANG)} />
 	<link rel="stylesheet" href="/assets/languages.css?v=language-picker-3" />
 	<link rel="stylesheet" href="/assets/header.css?v=floating-c-6" />
-	<link rel="stylesheet" href="/assets/portal.css?v=portal-3" />
+	<link rel="stylesheet" href="/assets/portal.css?v=portal-4" />
 	{@html scripts}
 </svelte:head>

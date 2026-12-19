@@ -2988,5 +2988,152 @@
     "context": [
       "web/src/lib/site/games.ts / Cyber Drive 2049 screenshot description"
     ]
+  },
+  {
+    "key": "s395",
+    "en": "Solve 50 levels in 10 chapters, plus 10 harder bonus boards.",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice game page section"
+    ]
+  },
+  {
+    "key": "s396",
+    "en": "Learn new tricks as you go: ice that cracks behind you, snow you can push into holes, and huskies that take a step after each of your slides.",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice game page section"
+    ]
+  },
+  {
+    "key": "s397",
+    "en": "Reach the Daily Den after level 13 and get a new puzzle every day.",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice game page section"
+    ]
+  },
+  {
+    "key": "s398",
+    "en": "Stuck? Undo and restart are always free, and a hint shows your next move.",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice game page section"
+    ]
+  },
+  {
+    "key": "s399",
+    "en": "Collect coins and use them for fox colours, trails, lights and ice themes.",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice game page section"
+    ]
+  },
+  {
+    "key": "s400",
+    "en": "On a computer: use the arrow keys or WASD, or drag with the mouse.",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice game page section"
+    ]
+  },
+  {
+    "key": "s401",
+    "en": "On a phone: swipe in the direction you want to slide. Hold, then drag, to see where the fox will stop.",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice game page section"
+    ]
+  },
+  {
+    "key": "s402",
+    "en": "The fox about to slide down over a cracked tile",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice screenshot description"
+    ]
+  },
+  {
+    "key": "s403",
+    "en": "A husky waiting next to the fox on the ice",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice screenshot description"
+    ]
+  },
+  {
+    "key": "s404",
+    "en": "An ice board with holes, rocks and a husky",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice screenshot description"
+    ]
+  },
+  {
+    "key": "s405",
+    "en": "The shop with different fox colours",
+    "context": [
+      "web/src/lib/site/games.ts / Fox on Ice screenshot description"
+    ]
+  },
+  {
+    "key": "s406",
+    "en": "How to play",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? game page section"
+    ]
+  },
+  {
+    "key": "s407",
+    "en": "Look at the picture, such as a hat, a sword or a magic lamp, and work out who owns it.",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? game page section"
+    ]
+  },
+  {
+    "key": "s408",
+    "en": "Tap the letter tiles to spell the character’s name.",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? game page section"
+    ]
+  },
+  {
+    "key": "s409",
+    "en": "Every correct answer earns coins. Spend them on a hint or an extra letter when you get stuck.",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? game page section"
+    ]
+  },
+  {
+    "key": "s410",
+    "en": "Find all 100 characters and look back at them in your collection.",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? game page section"
+    ]
+  },
+  {
+    "key": "s411",
+    "en": "Earn Google Play Games achievements and climb the leaderboard.",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? game page section"
+    ]
+  },
+  {
+    "key": "s412",
+    "en": "Solve puzzles offline, in any of 16 languages.",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? game page section"
+    ]
+  },
+  {
+    "key": "s413",
+    "en": "A picture clue with a red hat and a sack of presents above letter tiles",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? screenshot description"
+    ]
+  },
+  {
+    "key": "s414",
+    "en": "A hint that describes the character in one sentence",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? screenshot description"
+    ]
+  },
+  {
+    "key": "s415",
+    "en": "A picture clue with a black mask and a sword above letter tiles",
+    "context": [
+      "web/src/lib/site/games.ts / Whose Stuff? screenshot description"
+    ]
   }
 ]

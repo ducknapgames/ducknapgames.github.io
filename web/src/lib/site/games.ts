@@ -42,8 +42,8 @@ export interface Game {
 	about: { heading: string; text: string; availability: string; extra?: string };
 	/** Longer sections on the game page (heading, then a list). */
 	sections?: { heading: string; items: string[] }[];
-	/** 960x540 screenshots on the game page. */
-	screenshots?: { heading: string; images: { src: string; alt: string }[] };
+	/** Screenshots on the game page, 960x540 unless a size is given. */
+	screenshots?: { heading: string; images: { src: string; alt: string; width?: number; height?: number }[] };
 }
 
 const ALL_GAMES: Game[] = [
@@ -114,7 +114,20 @@ const ALL_GAMES: Game[] = [
 			{ href: 'https://discord.gg/hSvPDagmDz', label: 's064', external: true },
 			{ href: '/support/#community', label: 's065' }
 		],
-		about: { heading: 's122', text: 's106', availability: 's123' }
+		about: { heading: 's122', text: 's106', availability: 's123' },
+		sections: [
+			{ heading: 's382', items: ['s395', 's396', 's397', 's398', 's399'] },
+			{ heading: 's387', items: ['s400', 's401'] }
+		],
+		screenshots: {
+			heading: 's390',
+			images: [
+				{ src: '/assets/studio/fox-on-ice-crack.webp', alt: 's402' },
+				{ src: '/assets/studio/fox-on-ice-husky.webp', alt: 's403' },
+				{ src: '/assets/studio/fox-on-ice-holes.webp', alt: 's404' },
+				{ src: '/assets/studio/fox-on-ice-shop.webp', alt: 's405' }
+			]
+		}
 	},
 	{
 		slug: 'whose-stuff',
@@ -142,7 +155,19 @@ const ALL_GAMES: Game[] = [
 			{ href: '/games/whose-stuff/delete-data/', label: 's047' },
 			{ href: '/support/#whose-stuff', label: 's048' }
 		],
-		about: { heading: 's115', text: 's103', availability: 's117', extra: 's118' }
+		about: { heading: 's115', text: 's103', availability: 's117', extra: 's118' },
+		sections: [
+			{ heading: 's406', items: ['s407', 's408', 's409'] },
+			{ heading: 's382', items: ['s410', 's411', 's412'] }
+		],
+		screenshots: {
+			heading: 's390',
+			images: [
+				{ src: '/assets/studio/whose-stuff-clue.webp', alt: 's413', width: 540, height: 978 },
+				{ src: '/assets/studio/whose-stuff-hint.webp', alt: 's414', width: 540, height: 978 },
+				{ src: '/assets/studio/whose-stuff-mask.webp', alt: 's415', width: 540, height: 978 }
+			]
+		}
 	},
 	{
 		slug: 'farm-pals-forever',

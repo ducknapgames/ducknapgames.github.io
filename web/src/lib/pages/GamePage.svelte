@@ -27,6 +27,14 @@
 				<p>{t(game.about.text)}</p>
 				<p><strong>{t('s116')}</strong> {t(game.about.availability)}</p>
 				{#if game.about.extra}<p>{t(game.about.extra)}</p>{/if}
+				{#each game.sections ?? [] as s (s.heading)}
+					<h2>{t(s.heading)}</h2>
+					<ul class="about-list">{#each s.items as item (item)}<li>{t(item)}</li>{/each}</ul>
+				{/each}
+				{#if game.screenshots}
+					<h2>{t(game.screenshots.heading)}</h2>
+					<div class="screenshots">{#each game.screenshots.images as s (s.src)}<img src={s.src} alt={t(s.alt)} width="960" height="540" loading="lazy" />{/each}</div>
+				{/if}
 		</section>
 
 		<aside class="game-panel" aria-label={t('s114')}>

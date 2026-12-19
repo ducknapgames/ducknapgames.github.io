@@ -97,7 +97,7 @@
 			"@type": "CollectionPage",
 			"@id": "https://ducknap.games/#webpage",
 			"url": "https://ducknap.games/",
-			"name": "Duck Nap Games | Playful Puzzles & Character Quizzes",
+			"name": "Duck Nap Games | Driving, Puzzle & Quiz Games",
 			"description": "Race through a 3D city in Cyber Drive 2049, slide to the den in Fox on Ice, or name the character from one clue in Whose Stuff? on Android.",
 			"isPartOf": {
 				"@id": "https://ducknap.games/#website"
@@ -110,8 +110,8 @@
 				"@id": "https://ducknap.games/#games"
 			},
 			"image": [
-				"https://ducknap.games/assets/studio/search-square-v2.jpg",
-				"https://ducknap.games/assets/studio/search-preview-v2.jpg"
+				"https://ducknap.games/assets/studio/search-square-v3.jpg",
+				"https://ducknap.games/assets/studio/search-preview-v3.jpg"
 			],
 			"primaryImageOfPage": {
 				"@id": "https://ducknap.games/#search-image"
@@ -120,8 +120,8 @@
 		{
 			"@type": "ImageObject",
 			"@id": "https://ducknap.games/#search-image",
-			"url": "https://ducknap.games/assets/studio/search-square-v2.jpg",
-			"contentUrl": "https://ducknap.games/assets/studio/search-square-v2.jpg",
+			"url": "https://ducknap.games/assets/studio/search-square-v3.jpg",
+			"contentUrl": "https://ducknap.games/assets/studio/search-square-v3.jpg",
 			"width": 800,
 			"height": 800,
 			"representativeOfPage": true

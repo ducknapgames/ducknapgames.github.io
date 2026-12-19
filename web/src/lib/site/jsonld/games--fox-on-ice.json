@@ -32,7 +32,10 @@
 			"name": "Fox on Ice",
 			"url": "https://ducknap.games/games/fox-on-ice/",
 			"description": "Slide your fox across the ice, avoid patrolling huskies, and reach the den. Explore Fox on Ice: 50 levels, 10 chapters, daily puzzles, and a browser demo.",
-			"image": "https://ducknap.games/assets/studio/fox-on-ice-icon.png",
+			"image": [
+				"https://ducknap.games/assets/studio/fox-on-ice-icon.png",
+				"https://ducknap.games/assets/studio/share-fox-on-ice.jpg"
+			],
 			"genre": "Sliding puzzle",
 			"publisher": {
 				"@id": "https://ducknap.games/#studio"

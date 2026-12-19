@@ -33,7 +33,7 @@
 				{/each}
 				{#if game.screenshots}
 					<h2>{t(game.screenshots.heading)}</h2>
-					<div class="screenshots">{#each game.screenshots.images as s (s.src)}<img src={s.src} alt={t(s.alt)} width="960" height="540" loading="lazy" />{/each}</div>
+					<div class="screenshots" class:is-portrait={(game.screenshots.images[0].height ?? 540) > (game.screenshots.images[0].width ?? 960)}>{#each game.screenshots.images as s (s.src)}<img src={s.src} alt={t(s.alt)} width={s.width ?? 960} height={s.height ?? 540} loading="lazy" />{/each}</div>
 				{/if}
 		</section>
 
